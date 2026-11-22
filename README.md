@@ -1,4 +1,4 @@
-# NAZEV-PROJEKTU
+# Výzkumný agentní LLM tým založený na epistemickém kontraktu
 
 **Sada instrukcí (skills) pro výzkumný tým AI agentů.** Každá role v týmu má přesně vymezeno, co smí tvrdit: jedna hledá doložená fakta, jiná navrhuje hypotézy, další je nezávisle kritizuje, ověřuje výpočtem, navrhuje studii, počítá podle plánu nebo píše text. O směru práce rozhoduje vždy člověk.
 
