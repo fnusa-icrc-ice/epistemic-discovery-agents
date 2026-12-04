@@ -1,0 +1,16 @@
+{
+  "epistemic-block-installs": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ./hooks/agy-block-installs.sh || powershell -NoProfile -ExecutionPolicy Bypass -File hooks/agy-block-installs.ps1",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

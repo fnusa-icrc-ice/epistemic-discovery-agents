@@ -1,0 +1,16 @@
+{
+  "name": "epistemic-agent-contracts",
+  "version": "0.2.0b",
+  "description": "Research agents bound by epistemic contracts: 14 role skills, 3 blind agents, shared rules, and install-guard hooks.",
+  "author": {
+    "name": "Jakub Hejc",
+    "email": "jakub.hejc@fnusa.cz"
+  },
+  "repository": "https://github.com/fnusa-icrc-ice/epistemic-discovery-agents",
+  "license": "Apache-2.0",
+  "agents": [
+    "./claude-agents/blind-inquisitor.md",
+    "./claude-agents/blind-prover.md",
+    "./claude-agents/blind-librarian.md"
+  ]
+}

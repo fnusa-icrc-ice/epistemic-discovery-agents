@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this skill set in research, please cite it as below."
+title: "Epistemic Discovery Agents: Research Agents Bound By Epistemic Contracts"
+type: software
+version: 0.2.0b
+date-released: 2026-12-04
+authors:
+  - family-names: Hejc
+    given-names: Jakub
+    email: jakub.hejc@fnusa.cz
+    affiliation: "International Clinical Research Center, St. Anne's University Hospital"
+repository-code: "https://github.com/fnusa-icrc-ice/epistemic-discovery-agents"
+license: Apache-2.0
+keywords:
+  - research agents
+  - epistemic contracts
+  - scientific discovery
+  - hypothesis generation
+  - falsification
+  - TRIZ
+  - structure-mapping theory
+  - blind variation and selective retention
+  - preregistration
+  - claim verification
+  - LLM blinding
+  - AI for science

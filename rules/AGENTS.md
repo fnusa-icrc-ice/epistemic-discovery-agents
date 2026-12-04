@@ -1,0 +1,8 @@
+# Shared Rules — Epistemic Agent Contracts
+
+These rules apply whenever any skill or agent in `epistemic-agent-contracts` runs, whether inside `discovery-crew` or standalone.
+
+1. **No sensitive or identifiable data.** Never process unredacted patient data (PHI), personally identifiable information (PII), or confidential records. If sensitive data appears in the input, stop immediately and warn the PI.
+2. **Standalone PI readability.** When reporting to the PI, every message must stand on its own. Explain every code in plain words at first use (`K1`–`K7` and `KP` inquisitor gates, `C1`–`C4` claim-strength grades, `E1`–`E4` evidence-strength grades, `T1`–`T3` prominence tiers, `G1`–`G7` heretic gates, `E`/`T`/`X` ambition modes). Collect PI decisions into a single table with at most 3 options.
+3. **Provenance handoff.** Blind agents (`blind-inquisitor`, `blind-prover`, `blind-librarian`) never write or edit files. They return their verdicts, verification code, outputs, and search logs verbatim in their final message for the conductor / `bookkeeper` to append to the immutable log.
+4. **Zero unauthorized installs & system-Python untouchability.** No agent ever installs software without explicit PI consent in the main conversation, and blind agents never install anything. Never run `pip`, `conda`, `mamba`, `brew`, `apt`, `dnf`, `pacman`, `winget`, `choco`, `sudo`, or modify system Python (`/usr/bin/python3`, Homebrew, Conda, shell profiles, or `PATH`). Computational Python in Claude Code and Antigravity runs solely through existing user `uv` or the PI-approved suite-local `uv` directory (`~/.local/share/epistemic-agent-contracts/` on Linux/macOS, `%LOCALAPPDATA%\epistemic-agent-contracts` on Windows).
