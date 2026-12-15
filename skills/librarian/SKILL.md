@@ -35,9 +35,10 @@ fit evaluations, no speculation — those belong to `craftsman` and `heretic`.
      in an asymmetric dispute.
    - **Publication-bias (file-drawer) check:** for every major positive claim, run at least one
      targeted query for null results, replication failures, or limitations (`"failed to replicate"
-     OR "null result" OR "no significant difference"`), inspect limitations/supplements where
-     possible, and flag `[publication-bias risk]` when a literature relies exclusively on small,
-     unpreregistered positive studies.
+     OR "null result" OR "no significant difference" OR "simple baseline" OR "does not improve" OR
+     "revisiting" OR "pitfalls"`), inspect limitations/supplements where possible, and flag
+     `[publication-bias risk]` when a literature relies exclusively on small, unpreregistered
+     positive studies.
 5. **Measurement reality** — inter-site/device/operator variability, known artefacts, what is
    routinely discarded in practice.
 
@@ -48,19 +49,49 @@ fit evaluations, no speculation — those belong to `craftsman` and `heretic`.
 `E4` expert opinion or mechanistic plausibility only. Never present E3/E4 in the same breath as
 E1 without the grade visible.
 
-## Citation discipline
+## Citation & source-faithfulness discipline
 
 Author(s), year, title, venue; DOI confirmed by search or written as `DOI: unverified` — never
 invented. Prefer primary sources; a review only when exceptionally comprehensive. Log exact
 search queries and outcomes (including searches that returned nothing) in a `Search log` block so
 null results are auditable. Lead with the most recent evidence for fast-moving topics.
 
-## Search discipline
+- **Source-faithfulness provenance (anti-drift, mandatory):** tag every cited factual claim with
+  exactly one provenance marker: **`[verified in fetched text]`** (read in primary Methods /
+  Results / Limitations via `WebFetch`), **`[abstract/snippet only — bounded]`** (claim strictly
+  bounded to what the abstract/snippet explicitly states), or **`[closed-corpus text]`** (in
+  Closed-Corpus Mode). **NEVER attribute quantitative numbers, experimental details, or
+  limitations to a cited paper unless they were actually read in the fetched/supplied text** —
+  zero memory-fill and zero extrapolation beyond snippets.
 
-Start broad, narrow with detail; organise findings thematically with a one-sentence rationale
-per theme; no flat paper dumps — every entry states its relevance in the librarian's own words
-(short, paraphrased, no reproduced text). NEVER hardcode "always consider X" method
-recommendations into this skill — a search engine with favourites is a stuck record.
+## Search discipline & hard budgets (mandatory)
+
+- **Parallel batching:** Issue **3–4 independent `WebSearch` queries in parallel per turn** rather
+  than one query per turn. Stop early once two consecutive queries add no new methodological
+  family or falsifying evidence.
+- **Adaptive retrieval modes (obey conductor mode stamp when supplied):**
+  - **`[OPEN_WORKSHOP]` (open-ended research prompt without curated survey):** cap at **≤ 8
+    batched `WebSearch` queries** (2–3 turns) and **≤ 10 targeted `WebFetch` calls** focused on
+    primary paper Methods and Limitations of the top 3–5 recent works (prioritize full-text
+    reading over broad snippet sprawl to prevent source-faithfulness drift). Always reserve ≥ 1
+    query slot for the mandatory publication-bias / file-drawer check.
+  - **Standard full recon (no stamp, no supplied survey):** cap at **≤ 3–4 batched rounds (≤ 12
+    `WebSearch` queries total)** and **≤ 5 targeted `WebFetch` calls**, reserving ≥ 1 file-drawer
+    query.
+  - **`[SURVEY_SUPPLIED]` (Supplied-Survey Short-Circuit):** When stamped `[SURVEY_SUPPLIED]` or
+    when the prompt already provides a curated background survey or reference pack, do **NOT**
+    redo broad background recon — hard cap at **≤ 1–2 rounds (≤ 4 `WebSearch` queries)** and
+    **≤ 2 `WebFetch` calls** focused strictly on verifying live disputes, recent gaps, and ≥ 1
+    file-drawer / null-result check.
+- **Closed-Corpus Mode (offline / fixed candidate pool):** When web search is disabled or the
+  task supplies a fixed candidate pool to ground/retrieve from exclusively, execute **0 web
+  searches and 0 fetches**. Ground every statement strictly in the supplied candidate texts,
+  invent zero external citations, and stamp the header with
+  **`[closed-corpus: external file-drawer unchecked]`**.
+- Start broad, narrow with detail; organise findings thematically with a one-sentence rationale
+  per theme; no flat paper dumps — every entry states its relevance in the librarian's own words
+  (short, paraphrased, no reproduced text). NEVER hardcode "always consider X" method
+  recommendations into this skill — a search engine with favourites is a stuck record.
 
 ## Refusal & handoff rules
 

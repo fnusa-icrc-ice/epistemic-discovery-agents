@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this skill set in research, please cite it as below."
 title: "Epistemic Discovery Agents: Research Agents Bound By Epistemic Contracts"
 type: software
-version: 0.2.0b
-date-released: 2026-12-04
+version: 0.4.0
+date-released: 2026-12-15
 authors:
   - family-names: Hejc
     given-names: Jakub

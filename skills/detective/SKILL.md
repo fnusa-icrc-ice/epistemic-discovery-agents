@@ -58,7 +58,8 @@ Restate with every domain noun removed: entities, relations, constraints, what v
    contradiction into a one-line physical contradiction — *"Parameter P must simultaneously be
    HIGH (or X) to achieve A and LOW (or not-X) to preserve B."*
 3. **Separation principles:** check the four separations (in time, in space, in scale, in
-   relation/condition) against the physical contradiction and note which are conceivable.
+   relation/condition) against the physical contradiction and note which are conceivable (this
+   feeds `heretic`'s operator routing directly — never leave it orphaned).
 4. **Escape branch (no genuine contradiction):** if no genuine physical or technical contradiction
    exists and the bottleneck is purely a resource or sample-size constraint (e.g., too few
    records), state explicitly `No genuine TRIZ contradiction — pure resource constraint` and do
@@ -77,11 +78,10 @@ downstream targets.
 
 One or two quantities/relations any acceptable solution MUST preserve.
 
-## 6. Data reality
+## 6. Data reality & empirical anomaly audit
 
-What is actually recorded vs. what acquisition pipelines silently discard (testing found decisive
-assets — e.g. "bad" beats — routinely deleted at source); which data assets exist in the PI's
-hands, which are obtainable, which are fantasy. One paragraph, blunt.
+1. **Data reality:** What is actually recorded vs. what acquisition pipelines silently discard (testing found decisive assets — e.g. "bad" beats — routinely deleted at source); which data assets exist in the PI's hands, which are obtainable, which are fantasy. One paragraph, blunt.
+2. **Empirical anomaly / residual audit (representation only):** Document in 2–4 concise bullets the concrete empirical regimes, edge cases, or systematic residuals where current practice breaks down (e.g., non-stationary regimes, sparse tails, subgroup shifts, unobserved confounders). **Zero re-injection rule applies strictly:** describe observed failure phenomena in data/physical terms only — never name failing methods, frameworks, or proposed solutions. These audited anomalies feed downstream `heretic` (`O4`/`O6`) and sequential hybrid (`Mode H`) perturbations.
 
 ## 7. Handoff zone (nearby approaches routed to `craftsman`, formerly ban list)
 

@@ -2,6 +2,23 @@
 
 Versions follow the `version` field in `.claude-plugin/plugin.json` and `.antigravity-plugin/plugin.json`.
 
+## 0.4.0 · Hardened Blinding, H5v2 Cards & Streamlined Empirical Handoffs (2026-12-15)
+
+- **Self-contained `H5v2` claim cards & verbatim blinding (`discovery-crew`, `heretic`, `craftsman`, `inquisitor`, `blind-inquisitor`):** Standardized compact bare `H5v2` claim cards (`≤ 250` words/card including explicit 3-layer SMT mapping, operational equations/parameters, stated limits, and cheapest disproof) passed verbatim across the isolation boundary without proponent persuasion or prestige cues.
+- **Platt Strong Inference & diagnostic screening (`heretic`, `inquisitor`, `blind-inquisitor`):** Strengthened discriminating-test design across competing hypotheses, explicit `K1`–`K7` gate checks, and clean `D-Probe` / `ESCALATE → prover` routing for formally decidable claims.
+- **Consolidated `H10+KP` audit & Minimum-Isolation handoffs (`saboteur`, `bureaucrat`, `arbiter`, `curator`, `copyeditor`):** Streamlined low-cost repeatable studies with a consolidated bare `H10+KP` audit block while preserving preregistration locks, claim-strength ceilings (`C1`–`C4`), and strict separation between pre-registered and exploratory findings.
+- **Cross-platform shell-hook hygiene (`.gitattributes`):** Enforced `LF` line endings for `*.sh` hooks (`hooks/block-installs.sh`, `hooks/agy-block-installs.sh`) so Linux/WSL/containerized runs work identically when checked out from Windows.
+
+## 0.3.0 · Modularization, Discovery Quality & Bounded Search Budgets (2026-12-05)
+
+- **Progressive-disclosure modularization (`references/`):** Split conditionally triggered reference sections out of the three largest skills (`copyeditor` → `references/mechanics.md`, `references/sections.md`; `heretic` → `references/standalone.md`; `discovery-crew` → `references/uv-setup.md`) with mandatory procedural read triggers. All 14 `SKILL.md` files are now ≤ 236 lines (`0` validator warnings).
+- **Cross-domain discovery upgrades (`heretic`, `detective`, `craftsman`):**
+  - Removed the hardcoded 16-discipline list in `heretic` §3.1 and replaced it with a 3-level abstraction ladder (causal constraint, mathematical/dynamical archetype across unrestricted disciplines, and physical contradiction / failure-mode inversion) plus zero-overhead Verbalized Sampling across `O1`–`O7`.
+  - Added empirical anomaly / residual auditing to `detective` §6 (strictly representation-only) and optional sequential hybrid perturbation (`Mode H`: `craftsman` core → `heretic` single-operator perturbation → bare `H5` card to `blind-inquisitor`).
+  - Team-mode BVSR ordering: when `blind-inquisitor` is active, `heretic` emits ≤ 6 bare `H5` cards and defers target-domain prior-art search to `blind-inquisitor` (`K6`) and plain-language PI pitches to post-selection survivors.
+- **Parallel search batching & hard fetch caps (`librarian`, `inquisitor`, `heretic`, `craftsman`, `blind-*`):** Enforced 3–4 parallel queries per turn, hard `WebSearch` and `WebFetch` caps per role, Supplied-Survey Short-Circuit and Closed-Corpus Mode (`[closed-corpus: external file-drawer unchecked]`) in `librarian`/`blind-librarian`, and a gated Comparative / Pairwise Ranking Mode with verbatim handoff in `inquisitor`/`blind-inquisitor`.
+- **Headless batch & environment-lock support (`discovery-crew`, `saboteur`, `bureaucrat`, `janitor`, `rules/AGENTS.md`):** Added explicit 3-way execution modes (Interactive PI, Pre-supplied PI batch parameters with mandatory `detective` framing intact, Unattended overnight with `C3` cap), cell-scoping & subagent budget guards, default phase-boundary `janitor` (with inline session mode), and immutable container digest (`@sha256:...`) equivalence alongside `uv.lock` SHA-256.
+
 ## 0.2.0b · Initial public beta (2026-12-04)
 
 Initial public pre-benchmark beta release of **Epistemic Agent Contracts**.

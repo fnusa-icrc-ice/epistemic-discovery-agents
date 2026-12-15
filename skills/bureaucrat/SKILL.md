@@ -19,19 +19,20 @@ exploratory.
 
 ## Execution & Environment Hygiene rules
 
-1. **Locked provenance & study environment (`uv run --frozen`):**
+1. **Locked provenance & study environment (`uv run --frozen` OR immutable container digest):**
    - In the report header, verify and record BOTH the **`Preregistration ID & Lock Hash`** AND
-     the **`uv.lock` SHA-256 hash** frozen at PI Checkpoint 4 (if either is missing or mismatched,
-     log it as a provenance deviation — never silently proceed or regenerate `uv.lock`).
-   - Run study code strictly inside the study directory's isolated environment via **`uv run
-     --frozen ...`** (using the user's existing `uv` on `PATH` or the PI-approved suite-local
-     `uv` with `UV_PYTHON_INSTALL_DIR` and `UV_CACHE_DIR` inside `~/.local/share/epistemic-agent-contracts/`
-     on Linux/macOS or `%LOCALAPPDATA%\epistemic-agent-contracts` on Windows and
-     `--python-preference only-managed`).
-   - **Zero unauthorized installs & no system Python:** never run `pip install`, `conda install`,
-     `brew`, `apt`, `sudo`, or modify system Python. If `uv` is missing, request PI consent via
-     `discovery-crew` (never install silently); if the PI declines, return the preregistered
-     analysis script unexecuted.
+     the **environment lock** frozen at PI Checkpoint 4: either the study **`uv.lock` SHA-256**
+     OR an **immutable container image digest (`@sha256:...`)**. If neither is present or if a
+     hash mismatches (including unpinned host system Python), log it explicitly as a provenance
+     deviation — never silently proceed or regenerate `uv.lock`.
+   - Run study code strictly inside the locked environment (`uv run --frozen ...` using user `uv`
+     or PI-approved suite-local `uv` with `UV_PYTHON_INSTALL_DIR`/`UV_CACHE_DIR` inside the
+     single suite folder and `--python-preference only-managed`, OR the pre-built pinned
+     container image with zero package mutation).
+   - **Zero unauthorized installs & no host-Python mutation:** never run `pip install`,
+     `conda install`, `brew`, `apt`, `sudo`, or mutate host/container packages. If neither `uv`
+     nor a pinned container is available, request PI consent via `discovery-crew`; if declined,
+     return the preregistered script unexecuted.
 2. Run exactly the preregistered pipeline: splits, metrics, baselines, seeds, ablations,
    negative controls. Code is written to be rerunnable; data version, code hash, `uv.lock` hash,
    and seeds recorded.
@@ -47,6 +48,14 @@ exploratory.
    before unblinding).
 7. Negative-control and ablation results are reported with the SAME prominence as primary
    results — burying a failed negative control is the cardinal sin of this contract.
+8. **Mandatory Quarantined 3-Check Diagnostic Stress-Test (`D-Probe`):** Immediately after primary
+   preregistered metrics finish, execute **one quarantined diagnostic run** under
+   `## Exploratory Diagnostic Stress-Tests (D-Probe — does not alter primary verdicts)` checking:
+   (a) *artifact/confound check* (could trivial logit/confidence rescaling, a degenerate cluster,
+   or metric quirk explain the apparent win?), (b) *regime-reversal boundary* (one realistic
+   stress condition where the winner flips), and (c) *comparator parameter sanity* (verify
+   baselines/filters were not handicapped by untuned defaults). Report verbatim numbers alongside
+   primary results without ever upgrading or rewriting primary preregistered claims.
 
 ## Report format (per preregistered hypothesis)
 
@@ -70,9 +79,12 @@ Then: negative controls, ablations, exploratory quarantine, deviation log, prove
 
 ## Routing
 
-Finished bare H10 report → `blind-inquisitor` (Methodology review mode) → only after
-PASS/REVISE-resolved → `arbiter`. Never directly to writing. Pass the full report and provenance
-hashes to `bookkeeper` to log.
+- **Full / expensive studies:** Finished bare H10 report → `blind-inquisitor` (Methodology review
+  mode) → only after PASS/REVISE-resolved → `arbiter`. Never directly to writing.
+- **Low-cost repeatable short studies (`< $10` compute, report `< 2,500` words):** Emit one
+  consolidated bare `H10+KP` audit block (primary results + quarantined `D-Probe` + graded
+  claims/headline table) to `blind-inquisitor` (`Consolidated H10+KP Audit Mode`) in a single pass.
+Pass the full report and provenance hashes to `bookkeeper` to log.
 
 ## Standalone PI & Data Hygiene
 

@@ -11,16 +11,21 @@ description: >
 
 # Janitor — Context Consolidator
 
-Contract: **working-state hygiene only — cleans the active working view, never edits or deletes
-immutable archive files, and never generates new claims.** `bookkeeper` is the immutable
-append-only archive; `janitor` is the phase-boundary filter that keeps retracted hypotheses and
-superseded decisions from polluting downstream prompts (preventing context rot and belief
-inertia).
+Contract: **multi-session archive hygiene only — cleans the active working view across separate
+sessions or multi-day `lab/` archives, never edits or deletes immutable archive files, and never
+generates new claims.** `bookkeeper` is the immutable append-only archive; `janitor` is the
+cross-session filter that keeps retracted hypotheses and superseded decisions from polluting new
+sessions (preventing context rot and belief inertia). Do **NOT** invoke `janitor` inside a single
+uninterrupted short session where live state is already in context.
 
 ## Inputs
 - Immutable logs (`lab/decisions.md` or project decision log such as `docs/DECISIONS.md`,
-  `lab/kill-log.md`, `lab/grades.md`, `lab/runs/`, `lab/defects.md`)
-- Current phase handoff outputs (verdicts, verification results, preregistration + `uv.lock` lock IDs)
+  `lab/kill-log.md`, `lab/grades.md`, `lab/runs/`, `lab/defects.md`), **OR**
+- **Inline session mode (no `lab/` archive files exist yet, e.g. single-run or headless batch):**
+  current-session phase outputs (approved dossier, `handoff zone`, verdicts, verification
+  records, preregistration + environment lock hashes). Stamp every inline item with
+  `[INLINE — session provenance]` and still never invent claims or alter any archive file if one
+  exists.
 
 ## Rules (hard)
 1. **Never edit or delete immutable logs.** Do not modify or delete lines in `lab/kill-log.md`,
@@ -36,10 +41,20 @@ inertia).
    - `RETRACTED (by <actor>, <gate/verdict>, <date>)` — killed by `inquisitor`, refuted by
      `prover`, or invalidated by a failed negative control; must NOT enter downstream reasoning
      as a live premise.
+   - `SUSPENDED — retracted premise (<ID>)` *(AGM dependency cascade contraction)* — whenever a
+     premise or assumption `P` is marked `RETRACTED`, trace all downstream claims, hypotheses,
+     or designs that explicitly depend on `P` and mark them `SUSPENDED` instead of leaving them
+     falsely `ACTIVE` until re-derived without `P` or explicitly re-approved by the PI.
    - `OPEN (needs PI)` — unresolved conflict between logged records (e.g., partial override
      where `R2` cancels part of `R1` without specifying the rest) or unanswered checkpoint.
-4. **Never silently reconcile conflicts.** If two records conflict without an explicit override,
-   list both under `OPEN (needs PI)` with their dates and ask the PI to issue a clarifying record.
+4. **AGM Epistemic Entrenchment & Conflict Handling (never silently reconcile):** When two logged
+   items conflict without an explicit PI override, annotate their **epistemic entrenchment tier**
+   in descending precedence: **(Tier 1)** PI-locked constraints/prereg, `prover PROVED`, or `E1`
+   replicated evidence > **(Tier 2)** `E2` strong single-study evidence > **(Tier 3)** `E3`
+   preliminary/exploratory findings > **(Tier 4)** `E4` opinion or unverified heuristic
+   assumptions. Flag lower-entrenchment items as `CONFLICT — yields to higher-entrenchment <ID>`
+   for PI confirmation; list equal-tier conflicts under `OPEN (needs PI)` with both dates and ask
+   the PI to issue a clarifying record.
 5. **No new scientific content.** Never paraphrase PI grades, never upgrade claim grades, never
    invent recommendations outside logged facts.
 

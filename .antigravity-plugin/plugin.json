@@ -1,7 +1,7 @@
 {
   "name": "epistemic-agent-contracts",
   "displayName": "Epistemic Agent Contracts",
-  "version": "0.2.0b",
+  "version": "0.4.0",
   "description": "Research agents bound by epistemic contracts: 14 role skills, 3 blind agents, shared rules, and install-guard hooks.",
   "author": {
     "name": "Jakub Hejc"
